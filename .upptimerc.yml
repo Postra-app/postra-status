@@ -41,9 +41,6 @@ status-website:
     - title: Status
       href: /
 
-assignees:
-  - KrisRz
-
 # Incidents are opened as GitHub Issues. Other channels (Slack, email) can be
 # added in a `notifications:` section, see the Upptime docs.
 
