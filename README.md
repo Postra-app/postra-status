@@ -1,6 +1,6 @@
 # [📈 Live Status](https://status.postra.co.uk): <!--live status--> **🟩 All systems operational**
 
-This repository contains the open-source uptime monitor and status page for [Krzysztof Rzepka](https://krisgrzepka.com/), powered by [Upptime](https://github.com/upptime/upptime).
+This repository contains the open-source uptime monitor and status page for [Postra](https://postra.co.uk), powered by [Upptime](https://github.com/upptime/upptime).
 
 [![Uptime CI](https://github.com/Postra-app/postra-status/workflows/Uptime%20CI/badge.svg)](https://github.com/Postra-app/postra-status/actions/workflows/uptime.yml)
 [![Response Time CI](https://github.com/Postra-app/postra-status/workflows/Response%20Time%20CI/badge.svg)](https://github.com/Postra-app/postra-status/actions/workflows/response-time.yml)

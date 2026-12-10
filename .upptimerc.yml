@@ -1,19 +1,14 @@
-# Upptime config — Postra status page (observability.md Tier 0.6)
+# Postra status page, on Upptime (https://upptime.js.org).
 #
-# Upptime dziala W CALOSCI na GitHub: Actions (cron "*/5", ale GitHub odpala go
-# co kilka godzin: 4 przebiegi "Uptime CI" z crona w 24 h, 2026-10-05; free)
-# + Issues (auto-incydenty) + Pages (strona statusu). NIE wymaga zadnej infry AWS.
+# Everything runs on GitHub: Actions probe the addresses below, Issues are the
+# incident reports and Pages serves https://status.postra.co.uk. The schedule
+# asks for a probe every 5 minutes; GitHub runs scheduled workflows less often
+# than that, so the page is a record of availability, not an alarm.
 #
-# Setup (patrz README.md obok):
-#   1. Stworz PUBLICZNE repo Postra-app/postra-status z szablonu github.com/upptime/upptime
-#   2. Wrzuc ten plik do roota tego repo
-#   3. Token: GitHub App (variable GH_APP_ID + secret GH_APP_PRIVATE_KEY);
-#      secret GH_PAT usuniety 2026-10-06 (e2e/bugs.md E2E-11-05)
-#   Workflowy sa przypiete recznie, aktualizacje szablonu Upptime wylaczone
-#   (2026-10-07): nowe wersje akcji proponuje Dependabot (.github/dependabot.yml)
-#   4. Wlacz Pages + ustaw DNS status.postra.co.uk -> postra-app.github.io
-#      (do 2026-10-27 status.postra.pl; launch w UK, klient nie widzi .pl)
-#      (terraform/envs/dev/main.tf, aws_route53_record.status)
+# The workflows are pinned by hand and Upptime's template updates are off:
+# Dependabot (.github/dependabot.yml) proposes new versions of the actions.
+# The workflows sign in as a GitHub App (variable GH_APP_ID, secret
+# GH_APP_PRIVATE_KEY).
 
 owner: Postra-app
 repo: postra-status
@@ -22,17 +17,14 @@ sites:
   - name: Postra App (API health)
     url: https://app.postra.co.uk/api/monitor/queue/main
     # Public, no auth: 200 only when the backend reaches the database and Redis
-    # (checked 2026-10-16 on app.postra.co.uk: {"checks":{"database":"ok","redis":"ok"}}).
-    # The app moved to app.postra.co.uk on 2026-10-15; app.postra.pl/api still
-    # answers, but that is the old address. History follows the name, not the URL.
+    # (it answers {"checks":{"database":"ok","redis":"ok"}}).
+    # History follows the name, not the URL.
   - name: Postra Landing
     url: https://postra.pl
   - name: Postra CDN
     # A small file in the media bucket (status/canary.txt): 200 means the CDN
     # serves media. The root answered 403 when healthy, and also when the
-    # bucket or its access broke, so the probe could never fail (STA-4).
-    # Same file under the CDN's .co.uk name since 2026-10-27 (both names serve
-    # the one distribution); the status page shows customers .co.uk only.
+    # bucket or its access broke, so the probe could never fail.
     url: https://cdn.postra.co.uk/status/canary.txt
   - name: Postra UK Landing
     url: https://postra.co.uk
@@ -52,9 +44,8 @@ status-website:
 assignees:
   - KrisRz
 
-# Probe: cron Upptime "*/5 * * * *", w praktyce co kilka godzin (GitHub opoznia
-# i pomija scheduled runs). Powiadomienia: domyslnie GitHub Issues.
-# Opcjonalnie Telegram/Slack/email — sekcja `notifications:` (patrz Upptime docs).
+# Incidents are opened as GitHub Issues. Other channels (Slack, email) can be
+# added in a `notifications:` section, see the Upptime docs.
 
 # Workflows are pinned by hand (template updates are off); this keeps the
 # runner image and every action current.
