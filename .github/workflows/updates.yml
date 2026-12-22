@@ -5,6 +5,10 @@
 # runner below stay as written. Dependabot (.github/dependabot.yml) proposes
 # newer versions as pull requests. Edit this file directly.
 #
+# No schedule since 2026-12-22: the pinned release of upptime/updates only
+# prints "OK", so a daily run created a GitHub App token for nothing. It can
+# still be started by hand.
+#
 # 🔼 Upptime @v1.44.1
 # GitHub-powered open-source uptime monitor and status page by Anand Chowdhary
 
@@ -15,8 +19,6 @@
 
 name: Updates CI
 on:
-  schedule:
-    - cron: "0 3 * * *"
   repository_dispatch:
     types: [updates]
   workflow_dispatch:
