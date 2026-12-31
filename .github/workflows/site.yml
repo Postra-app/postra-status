@@ -29,6 +29,9 @@ on:
 concurrency:
   group: ${{ github.repository }}-${{ github.head_ref || github.ref_name }}-upptime
   cancel-in-progress: false
+# The jobs write with the GitHub App's token; the workflow's own only reads.
+permissions:
+  contents: read
 jobs:
   release:
     name: Build and deploy site
